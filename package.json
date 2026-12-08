@@ -3,6 +3,7 @@
     "@nestjs/common": "^12.0.0",
     "@nestjs/core": "^12.0.0",
     "@nestjs/platform-express": "^12.0.0",
+    "@prisma/client": "^7.10.1",
     "axios": "^1.6.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.0",
@@ -29,6 +30,7 @@
     "jest": "^30.5.0",
     "jest-environment-node": "^30.5.0",
     "jest-util": "~30.3.0",
+    "prisma": "^7.10.1",
     "ts-jest": "^29.4.7",
     "ts-node": "10.9.1",
     "tslib": "^2.3.0",
@@ -37,5 +39,8 @@
     "webpack": "~5.110.0",
     "webpack-cli": "^7.0.0",
     "webpack-dev-server": "^5.2.1"
+  },
+  "scripts": {
+    "postinstall": "prisma skills sync || exit 0"
   }
 }

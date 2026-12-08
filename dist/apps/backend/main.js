@@ -22,16 +22,13 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.AppModule = void 0;
 const tslib_1 = __webpack_require__(4);
 const common_1 = __webpack_require__(1);
-const app_controller_1 = __webpack_require__(5);
-const app_service_1 = __webpack_require__(6);
+const product_module_1 = __webpack_require__(5);
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = tslib_1.__decorate([
     (0, common_1.Module)({
-        imports: [],
-        controllers: [app_controller_1.AppController],
-        providers: [app_service_1.AppService],
+        imports: [product_module_1.ProductModule],
     })
 ], AppModule);
 
@@ -47,31 +44,22 @@ module.exports = require("tslib");
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 
-var _a;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.AppController = void 0;
+exports.ProductModule = void 0;
 const tslib_1 = __webpack_require__(4);
 const common_1 = __webpack_require__(1);
-const app_service_1 = __webpack_require__(6);
-let AppController = class AppController {
-    constructor(appService) {
-        this.appService = appService;
-    }
-    getData() {
-        return this.appService.getData();
-    }
+const product_controller_1 = __webpack_require__(6);
+const product_service_1 = __webpack_require__(7);
+let ProductModule = class ProductModule {
 };
-exports.AppController = AppController;
-tslib_1.__decorate([
-    (0, common_1.Get)(),
-    tslib_1.__metadata("design:type", Function),
-    tslib_1.__metadata("design:paramtypes", []),
-    tslib_1.__metadata("design:returntype", void 0)
-], AppController.prototype, "getData", null);
-exports.AppController = AppController = tslib_1.__decorate([
-    (0, common_1.Controller)(),
-    tslib_1.__metadata("design:paramtypes", [typeof (_a = typeof app_service_1.AppService !== "undefined" && app_service_1.AppService) === "function" ? _a : Object])
-], AppController);
+exports.ProductModule = ProductModule;
+exports.ProductModule = ProductModule = tslib_1.__decorate([
+    (0, common_1.Module)({
+        imports: [],
+        controllers: [product_controller_1.ProductController],
+        providers: [product_service_1.ProductService],
+    })
+], ProductModule);
 
 
 /***/ }),
@@ -79,19 +67,64 @@ exports.AppController = AppController = tslib_1.__decorate([
 /***/ ((__unused_webpack_module, exports, __webpack_require__) => {
 
 
+var _a;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.AppService = void 0;
+exports.ProductController = void 0;
 const tslib_1 = __webpack_require__(4);
 const common_1 = __webpack_require__(1);
-let AppService = class AppService {
-    getData() {
-        return ({ message: 'Hello API' });
+const product_service_1 = __webpack_require__(7);
+let ProductController = class ProductController {
+    constructor(productService) {
+        this.productService = productService;
+    }
+    list() {
+        return this.productService.list();
+    }
+    get(id) {
+        return this.productService.get(id);
     }
 };
-exports.AppService = AppService;
-exports.AppService = AppService = tslib_1.__decorate([
+exports.ProductController = ProductController;
+tslib_1.__decorate([
+    (0, common_1.Get)('list'),
+    tslib_1.__metadata("design:type", Function),
+    tslib_1.__metadata("design:paramtypes", []),
+    tslib_1.__metadata("design:returntype", void 0)
+], ProductController.prototype, "list", null);
+tslib_1.__decorate([
+    (0, common_1.Get)('get/:id'),
+    tslib_1.__param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
+    tslib_1.__metadata("design:type", Function),
+    tslib_1.__metadata("design:paramtypes", [Number]),
+    tslib_1.__metadata("design:returntype", void 0)
+], ProductController.prototype, "get", null);
+exports.ProductController = ProductController = tslib_1.__decorate([
+    (0, common_1.Controller)('products'),
+    tslib_1.__metadata("design:paramtypes", [typeof (_a = typeof product_service_1.ProductService !== "undefined" && product_service_1.ProductService) === "function" ? _a : Object])
+], ProductController);
+
+
+/***/ }),
+/* 7 */
+/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
+
+
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.ProductService = void 0;
+const tslib_1 = __webpack_require__(4);
+const common_1 = __webpack_require__(1);
+let ProductService = class ProductService {
+    list() {
+        return { message: "List shell works" };
+    }
+    get(id) {
+        return { message: "Get shell works" };
+    }
+};
+exports.ProductService = ProductService;
+exports.ProductService = ProductService = tslib_1.__decorate([
     (0, common_1.Injectable)()
-], AppService);
+], ProductService);
 
 
 /***/ })
