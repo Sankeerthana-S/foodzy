@@ -29,7 +29,7 @@
         "targetName": "test"
       },
       "exclude": [
-        "apps/backend-e2e/**/*"
+        "apps/be-e2e/**/*"
       ]
     }
   ]

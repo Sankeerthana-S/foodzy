@@ -1,7 +1,7 @@
 {
   "name": "api",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/backend/src",
+  "sourceRoot": "apps/be/src",
   "projectType": "application",
   "tags": [],
   "targets": {
@@ -12,8 +12,8 @@
       "cache": true,
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
-        "{workspaceRoot}/dist/apps/backend/package.json",
-        "{workspaceRoot}/dist/apps/backend/package-lock.json"
+        "{workspaceRoot}/dist/apps/be/package.json",
+        "{workspaceRoot}/dist/apps/be/package-lock.json"
       ],
       "options": {
         "buildTarget": "build"
@@ -25,7 +25,7 @@
       ],
       "cache": true,
       "outputs": [
-        "{workspaceRoot}/dist/apps/backend/workspace_modules"
+        "{workspaceRoot}/dist/apps/be/workspace_modules"
       ],
       "executor": "@nx/js:copy-workspace-modules",
       "options": {

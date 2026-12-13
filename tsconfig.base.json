@@ -14,7 +14,10 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "strict": false,
-    "paths": {}
+    "baseUrl": ".",
+    "paths": {
+      "@foodzy-be-interfaces/*": ["libs/be/interfaces/*"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

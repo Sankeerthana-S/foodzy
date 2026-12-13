@@ -16,7 +16,7 @@
         "api:serve"
       ],
       "options": {
-        "cwd": "apps/backend-e2e"
+        "cwd": "apps/be-e2e"
       }
     }
   }
