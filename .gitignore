@@ -1,8 +1,17 @@
+# Build output
+dist/
+tmp/
+out-tsc/
 
+# NX
 .nx/installation
 .nx/cache
 .nx/workspace-data
 .nx/self-healing
 .nx/migrate-runs
+
+# ENV
 .env
+
+# Node Modules
 **/node_modules/
